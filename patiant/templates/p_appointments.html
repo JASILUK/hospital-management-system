@@ -1,0 +1,36 @@
+{% extends 'patiant_layout.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Your Appointments</h2>
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appoinment in appointments %}
+
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{appoinment.doctor.user.username}}</td>
+                <td>{{appoinment.department.name}}</td>
+                <td>{{appoinment.booked_on}}</td>
+                <td><span class="badge bg-success">{{appoinment.status}}</span></td>
+                <td><a href="#" class="btn btn-sm btn-danger">Cancel</a></td>
+            </tr>
+            {% empty %}
+            <div>
+                <h4 class="text-center">ther is no appointments</h4>
+            </div>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

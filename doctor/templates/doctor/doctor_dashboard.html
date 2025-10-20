@@ -1,0 +1,30 @@
+{% extends 'doctor/doctor_layout.html' %}
+
+{% block content %}
+<h1>Welcome, Dr. {{ request.user.profile.user.username }}</h1>
+<p>This is your doctor dashboard where you can manage appointments and patients.</p>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h4>Appointments</h4>
+            <p>View and manage upcoming appointments.</p>
+            <a href="{% url 'doctor_appointments' %}" class="btn btn-primary">Manage</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h4>Patients</h4>
+            <p>See the list of your assigned patients.</p>
+            <a href="{% url 'doctor_patients' %}" class="btn btn-primary">View</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h4>Notifications</h4>
+            <p>Check alerts and updates related to appointments.</p>
+            <a href="{% url 'doctor_notifications' %}" class="btn btn-primary">Check</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

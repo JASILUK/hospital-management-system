@@ -1,0 +1,36 @@
+{% extends 'register.html' %}
+
+{% block form %}
+<form method="post" action="" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" name="email" class="form-control" placeholder="Enter email" required>
+    </div>
+    <div class="mb-3">
+        <label for="password1" class="form-label">Password</label>
+        <input type="password" name="password1" class="form-control" placeholder="Enter password" required>
+    </div>
+    <div class="mb-3">
+        <label for="password2" class="form-label">Confirm Password</label>
+        <input type="password" name="password2" class="form-control" placeholder="Confirm password" required>
+    </div>
+    <div class="mb-3">
+        <label for="certificate" class="form-label">Upload Certificate</label>
+        <input type="file" name="certificate" class="form-control" required>
+    </div>
+    <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-xs">Register as Doctor</button>
+    </div>
+</form>
+<p class="text-center mt-3">
+    Already have an account? <a href="{% url 'login' %}">Login here</a>.
+</p>
+<p class="text-center mt-2">
+    Not a doctor? <a href="{% url 'register' %}">Register as patient</a>.
+</p>
+{% endblock %}

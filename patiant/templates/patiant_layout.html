@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patient Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa; 
+        }
+        .navbar {
+            background-color: #007bff; 
+        }
+        .navbar a {
+            color: #ffffff;
+        }
+        .nav-link:hover {
+            background-color: #99bfe8ff;
+            color: #ffffff;
+        }
+        .sidebar {
+            background-color: #ffffff;
+            min-height: 100vh;
+            border-right: 1px solid #ddd;
+        }
+        .content {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'patiant_dashboard' %}">Patient Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'patiant_dashboard' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'p_doctors' %}">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'p_departments' %}">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'p_appointments' %}">Appointments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'p_profile' %}">Profile</a></li>
+                    <li  class="nav-item"><a class="nav-link"  data-bs-toggle="modal" data-bs-target="#logoutModal" >Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="logoutModalLabel">Confirm Logout</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to logout?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+           
+                {% block content %}
+                {% endblock %}
+           
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

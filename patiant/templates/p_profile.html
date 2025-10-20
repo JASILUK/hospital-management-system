@@ -1,0 +1,21 @@
+{% extends 'patiant_layout.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Your Profile</h2>
+    <div class="card shadow-sm mt-3 p-3">
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <img src="https://via.placeholder.com/150" class="rounded-circle img-fluid" alt="Profile Image">
+            </div>
+            <div class="col-md-8">
+                <h5>{{ request.user.username }}</h5>
+                <p>Email: {{ request.user.email }}</p>
+                <p>Phone: {{request.user.profile.phone}} </p>
+                <p>Address: {{request.user.profile.Address}}</p>
+                <a href="#" class="btn btn-primary">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

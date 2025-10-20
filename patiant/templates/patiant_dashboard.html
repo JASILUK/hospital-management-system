@@ -1,0 +1,64 @@
+{% extends 'patiant_layout.html' %}
+
+{% block content %}
+    <div class="container mt-4">
+        <h2>Welcome, {{ request.user.username }}!</h2>
+        <p>Here you can access doctors, manage appointments, view your profile, and much more.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type='submit' class='btn btn-primary'> book </button>
+        </form>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Doctors</h5>
+                        <p class="card-text">Browse and consult with doctors.</p>
+                        <a href="{% url 'p_doctors' %}" class="btn btn-primary">View Doctors</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Appointments</h5>
+                        <p class="card-text">Check your appointments and schedules.</p>
+                        <a href="{% url 'p_appointments' %}" class="btn btn-primary">Manage Appointments</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Profile</h5>
+                        <p class="card-text">View or update your profile information.</p>
+                        <a href="{% url 'p_profile' %}" class="btn btn-primary">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+<script>
+    document.getElementById('id_department').addEventListener('change',function(){
+        let departmentId =this.value()
+        if(departmentId){
+            fetch(`load_doctor/?dipartmentId=${departmentId}`).then(res=>res.json()).then(data=>{
+                let doctorselect =document.getElementById(id_doctor)
+                doctorselect.innerHTML=<option value="">select doctor</option>
+                data.forEach(doctor => {
+                    let opt =document.createElement('option')
+                    opt.value=doctor.id
+                     opt.innerText=doctor.user__username
+                     doctorselect.appendChild(opt)           
+                });
+                
+            }
+
+            
+            )
+        }
+    })
+</script>
+{% endblock %}

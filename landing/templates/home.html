@@ -1,0 +1,126 @@
+{% extends 'layout.html' %}
+{% block content %}
+{% load static %}
+
+<section id="home" class="bg-light text-white text-center d-flex align-items-center"
+         style="height: 100vh;display:flex; background: url('{% static "landingstyel/image/landing.png" %}') no-repeat center center/cover;">
+  <div class="container" >
+    <h1 class="display-3 fw-bold">Welcome to Lifecare Services</h1>
+    <p class="lead">Best healthcare services in town</p>
+    <a href="{% url 'patiant_dashboard' %}" class="btn btn-primary btn-lg mt-3">Explore Services</a>
+
+</section>
+
+<section id="about" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4">About Us</h2>
+    <div class="row text-center">
+      <div class="col-md-3">
+        <div class="p-3 bg-primary text-white rounded">
+          <h5>Our Mission</h5>
+          <p>Providing compassionate and high-quality healthcare services to our community.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-3 bg-success text-white rounded">
+          <h5>Our Vision</h5>
+          <p>Leading the way in medical innovation, patient care, and health education.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-3 bg-warning text-dark rounded">
+          <h5>Our History</h5>
+          <p>Serving the community for over 25 years with dedication and expertise.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-3 bg-danger text-white rounded">
+          <h5>Our Team</h5>
+          <p>A group of skilled professionals committed to improving your health and well-being.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4">Our Services</h2>
+    <div class="row"> 
+      <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+          <h5 class="card-title">General Consultation</h5>
+          <p class="card-text">Meet our experienced doctors for regular checkups.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+          <h5 class="card-title">Lab Tests</h5>
+          <p class="card-text">Accurate and reliable test results with modern equipment.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+          <h5 class="card-title">Emergency Care</h5>
+          <p class="card-text">24/7 emergency care with expert doctors and staff.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="departments" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Departments</h2>
+    <div class="row text-center">
+      <div class="col-md-3"><div class="p-3 bg-primary text-white rounded">Cardiology</div></div>
+      <div class="col-md-3"><div class="p-3 bg-success text-white rounded">Neurology</div></div>
+      <div class="col-md-3"><div class="p-3 bg-warning text-dark rounded">Orthopedics</div></div>
+      <div class="col-md-3"><div class="p-3 bg-danger text-white rounded">Pediatrics</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="doctors" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4">Our Doctors</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="https://via.placeholder.com/400x250" class="card-img-top" alt="Doctor">
+          <div class="card-body text-center">
+            <h5 class="card-title">Dr. John Smith</h5>
+            <p class="card-text">Cardiologist</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Contact Us</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <form class="p-4 shadow rounded bg-white">
+          <div class="mb-3">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Your Email</label>
+            <input type="email" class="form-control" placeholder="Enter your email">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="4" placeholder="Write your message"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
